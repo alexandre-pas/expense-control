@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../ResidentialExpenses.Application/ResidentialExpenses.Application.csproj" />
+  <Project Path="../ResidentialExpenses.Domain/ResidentialExpenses.Domain.csproj" />
+  <Project Path="../ResidentialExpenses.Infrastructure/ResidentialExpenses.Infrastructure.csproj" />
+  <Project Path="../ResidentialExpenses.IntegrationTests/ResidentialExpenses.IntegrationTests.csproj" />
+  <Project Path="../ResidentialExpenses.UnitTests/ResidentialExpenses.UnitTests.csproj" />
+  <Project Path="ResidentialExpenses.Api.csproj" />
+</Solution>

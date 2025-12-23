@@ -1,0 +1,6 @@
+@ResidentialExpenses.Infrastructure_HostAddress = http://localhost:5008
+
+GET {{ResidentialExpenses.Infrastructure_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
