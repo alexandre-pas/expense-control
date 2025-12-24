@@ -2,9 +2,6 @@
 
 namespace ResidentialExpenses.Application.Interfaces;
 
-/// <summary>
-/// Contrato de pessoas
-/// </summary>
 public interface IPersonRepository
 {
     Task AddAsync(Person person);

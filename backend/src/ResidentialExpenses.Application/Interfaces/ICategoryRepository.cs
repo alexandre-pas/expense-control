@@ -2,9 +2,6 @@
 
 namespace ResidentialExpenses.Application.Interfaces;
 
-/// <summary>
-/// Contrato de categorias
-/// </summary>
 public interface ICategoryRepository
 {
     Task AddAsync(Category category);
