@@ -4,12 +4,11 @@ using ResidentialExpenses.Domain.Exceptions;
 namespace ResidentialExpenses.Domain.Entities;
 
 /// <summary>
-/// Representaçao de uma transação financeira.
-/// Regras de negócio.
+/// Representação de uma transação financeira
 /// </summary>
 public class Transaction
 {
-    public Guid Id { get; private set; } = Guid.NewGuid();
+    public Guid Id { get; private set; }
     public string Description { get; private set; }
     public decimal Amount { get; private set; }
     public TransactionType Type { get; private set; }
@@ -18,9 +17,11 @@ public class Transaction
     public Guid CategoryId { get; private set; }
 
     /// <summary>
-    /// Data e hora em que a transação ocorreu.
+    /// Data e hora em que a transação ocorreu (UTC)
     /// </summary>
     public DateTime OccurredAt { get; private set; }
+
+    private Transaction() { }
 
     public Transaction(
         string description,
@@ -47,6 +48,7 @@ public class Transaction
                 "Categoria incompatível com o tipo da transação."
             );
 
+        Id = Guid.NewGuid();
         Description = description;
         Amount = amount;
         Type = type;
