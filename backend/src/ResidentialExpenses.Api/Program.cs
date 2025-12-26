@@ -1,14 +1,24 @@
 using ResidentialExpenses.Application;
 using ResidentialExpenses.Infrastructure;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers
-builder.Services.AddControllers();
+// Controllers / ENUMS COMO STRING
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter()
+        );
+    });
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.UseInlineDefinitionsForEnums();
+});
 
 // Application + Infrastructure
 builder.Services.AddApplication();
@@ -34,6 +44,9 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
+
+// Middleware global de exceções
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseAuthorization();
 
